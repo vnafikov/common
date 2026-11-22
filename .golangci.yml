@@ -1,0 +1,288 @@
+version: '2'
+
+linters:
+  enable:
+    - asasalint
+    - bodyclose
+    - containedctx
+    - contextcheck
+    - decorder
+    - errorlint
+    - exptostd
+    - fatcontext
+    - gocritic
+    - gosec
+    - iface
+    - intrange
+    - iotamixing
+    - mirror
+    - modernize
+    - nilnesserr
+    - noctx
+    - nosprintfhostport
+    - paralleltest
+    - perfsprint
+    - prealloc
+    - protogetter
+    - reassign
+    - revive
+    - tagliatelle
+    - testpackage
+    - thelper
+    - tparallel
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - usetesting
+    - wastedassign
+    - whitespace
+
+  settings:
+    decorder:
+      dec-order:
+        - const
+        - var
+        - type
+        - func
+      disable-dec-order-check: false
+      disable-init-func-first-check: false
+
+    errcheck:
+      check-type-assertions: true
+
+    fatcontext:
+      check-struct-pointers: true
+      check-loops: false
+      check-function-literals: false
+
+    gocritic:
+      # See https://go-critic.com/overview.
+      enable-all: true
+      disabled-checks:
+        - hugeParam
+        - singleCaseSwitch
+        - unnecessaryBlock
+
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment
+        - shadow
+
+    iface:
+      enable:
+        - identical
+        - opaque
+        - unexported
+
+    iotamixing:
+      report-individual: true
+
+    paralleltest:
+      check-cleanup: true
+
+    revive:
+      # See https://github.com/mgechev/revive?tab=readme-ov-file#available-rules.
+      enable-all-rules: true
+      confidence: 0
+      rules:
+        - name: add-constant
+          disabled: true
+        - name: argument-limit
+          disabled: true
+        - name: cognitive-complexity
+          disabled: true
+        - name: cyclomatic
+          disabled: true
+        - name: deep-exit
+          disabled: true
+        - name: enforce-map-style
+          arguments:
+            - make
+        - name: enforce-repeated-arg-type-style
+          arguments:
+            - short
+        - name: enforce-slice-style
+          arguments:
+            - literal
+        - name: enforce-switch-style
+          disabled: true
+        - name: exported
+          disabled: true
+        - name: flag-parameter
+          disabled: true
+        - name: function-length
+          disabled: true
+        - name: function-result-limit
+          disabled: true
+        - name: line-length-limit
+          arguments:
+            - 140
+        - name: max-public-structs
+          disabled: true
+        - name: multiline-if-init
+          disabled: true
+        - name: nested-structs
+          disabled: true
+        - name: package-comments
+          disabled: true
+        - name: unchecked-type-assertion
+          arguments:
+            - accept-ignored-assertion-result: true
+        - name: unhandled-error
+          arguments:
+            - strings\.Builder\.Write.*
+        - name: var-naming
+          arguments:
+            - []
+            - []
+            - - skip-package-name-checks: true
+
+    staticcheck:
+      checks:
+        - all
+        - -ST1000 # Incorrect or missing package comment.
+        - -ST1020 # The documentation of an exported function should start with the function's name.
+        - -ST1021 # The documentation of an exported type should start with type's name.
+        - -ST1022 # The documentation of an exported variable or constant should start with variable's name.
+        - -QF1001 # Apply De Morgan's law.
+
+    tagliatelle:
+      case:
+        rules:
+          json: camel
+          yaml: camel
+          xml: camel
+          toml: camel
+          bson: camel
+          avro: snake
+          mapstructure: camel
+          env: upperSnake
+          envconfig: upperSnake
+          whatever: snake
+        use-field-name: true
+
+    usetesting:
+      os-mkdir-temp: false
+      os-temp-dir: true
+
+  exclusions:
+    paths:
+      # Local rules.
+      - re/
+    rules:
+      - linters:
+          - gofumpt
+        text: File is not properly formatted
+      - linters:
+          - revive
+        text: 'unnecessary-stmt: switch with only one case can be replaced by an if-then'
+      # Local rules.
+      - path: "retry/exponential_test.go|\
+          retry/fixed_test.go"
+        linters:
+          - containedctx
+      - path: "filesystem/compress/compress_test.go|\
+          filesystem/unionfs/fs_test.go"
+        linters:
+          - decorder
+        text: type must not be placed after func
+      - path: binarycodec/reader.go
+        linters:
+          - gosec
+        text: 'G115: integer overflow conversion uint64 -> int64'
+      - path: binarycodec/writer.go
+        linters:
+          - gosec
+        text: "G115: integer overflow conversion int -> uint64|\
+          G115: integer overflow conversion int64 -> uint64"
+      - path: env/env.go
+        linters:
+          - gosec
+        text: 'G706: Log injection via taint analysis'
+      - path: media/ffmpeg/imagetoavif/imagetoavif.go
+        linters:
+          - gosec
+        text: 'G204: Subprocess launched with a potential tainted input or cmd arguments'
+      - path: retry/exponential.go
+        linters:
+          - gosec
+        text: 'G404: Use of weak random number generator'
+      - path: "text/tocamel.go|\
+          text/tosnake.go"
+        linters:
+          - gosec
+        text: 'G115: integer overflow conversion rune -> byte'
+      - path: test/helpers/structhelper/structhelper.go
+        linters:
+          - gosec
+        text: 'G103: Use of unsafe calls should be audited'
+      - linters:
+          - revive
+        text: "package-naming: don't use \"io\" because it conflicts with common Go standard library package \"io\""
+      - path: media/ffmpeg/imagetoavif/imagetoavif.go
+        linters:
+          - revive
+        text: line-length-limit
+      - path: datetime/date.go
+        linters:
+          - revive
+        text: time.Date day argument should not be zero
+      - linters:
+          - paralleltest
+        text: "Function TestSetTimeZoneEnv missing the call to method parallel|\
+          Range statement for test TestSetTimeZoneEnv missing the call to method parallel in test Run|\
+          Function TestGetBool missing the call to method parallel|\
+          Range statement for test TestGetBool missing the call to method parallel in test Run|\
+          Function TestGetBoolStrict missing the call to method parallel|\
+          Range statement for test TestGetBoolStrict missing the call to method parallel in test Run|\
+          Function TestGetInt missing the call to method parallel|\
+          Range statement for test TestGetInt missing the call to method parallel in test Run|\
+          Function TestGetIntStrict missing the call to method parallel|\
+          Range statement for test TestGetIntStrict missing the call to method parallel in test Run|\
+          Function TestGetString missing the call to method parallel|\
+          Range statement for test TestGetString missing the call to method parallel in test Run|\
+          Function TestGetStringStrict missing the call to method parallel|\
+          Range statement for test TestGetStringStrict missing the call to method parallel in test Run|\
+          Function TestGetBytesFromSecretFile missing the call to method parallel|\
+          Range statement for test TestGetBytesFromSecretFile missing the call to method parallel in test Run|\
+          Function TestGetStringFromSecretFileOrEnv missing the call to method parallel|\
+          Range statement for test TestGetStringFromSecretFileOrEnv missing the call to method parallel in test Run"
+      - linters:
+          - tparallel
+        text: "TestGetBool should call t.Parallel on the top level as well as its subtests|\
+          TestGetString should call t.Parallel on the top level as well as its subtests"
+
+formatters:
+  enable:
+    - gofmt
+    - gofumpt
+    - goimports
+    - gci
+
+  settings:
+    gofmt:
+      rewrite-rules:
+        - pattern: interface{}
+          replacement: any
+
+    gofumpt:
+      extra:
+        group-params: true
+        clothe-returns: true
+        balance-calls: true
+
+    gci:
+      sections:
+        - standard
+        - default
+        - localmodule
+        - alias
+        - dot
+        - blank
+      custom-order: true
+
+  exclusions:
+    paths:
+      # Local rules.
+      - re/
