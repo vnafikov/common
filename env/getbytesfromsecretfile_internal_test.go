@@ -51,7 +51,7 @@ func TestGetBytesFromSecretFile(t *testing.T) {
 			isErrorExpected:  true,
 		},
 		"A file environment variable with empty content and a default path are set": {
-			secretsPath:      ".",
+			secretsPath:      "./",
 			init:             func() *os.File { return initStringSecretFileAndEnv(t, "") },
 			inputKey:         "StringSecretFileEnv-",
 			inputDefaultPath: tempFilePath,
@@ -59,7 +59,7 @@ func TestGetBytesFromSecretFile(t *testing.T) {
 			isErrorExpected:  false,
 		},
 		"A file environment variable with bool content and an empty default path are set": {
-			secretsPath:      ".",
+			secretsPath:      "./",
 			init:             func() *os.File { return initStringSecretFileAndEnv(t, "false") },
 			inputKey:         "StringSecretFileEnv-false",
 			inputDefaultPath: "",
@@ -67,7 +67,7 @@ func TestGetBytesFromSecretFile(t *testing.T) {
 			isErrorExpected:  false,
 		},
 		"A file environment variable with string content and an empty default path are set": {
-			secretsPath:      ".",
+			secretsPath:      "./",
 			init:             func() *os.File { return initStringSecretFileAndEnv(t, "text") },
 			inputKey:         "StringSecretFileEnv-text",
 			inputDefaultPath: "",
@@ -75,7 +75,7 @@ func TestGetBytesFromSecretFile(t *testing.T) {
 			isErrorExpected:  false,
 		},
 		"A file environment variable with string content and a default path are set": {
-			secretsPath:      ".",
+			secretsPath:      "./",
 			init:             func() *os.File { return initStringSecretFileAndEnv(t, "content") },
 			inputKey:         "StringSecretFileEnv-content",
 			inputDefaultPath: tempFilePath,
@@ -83,7 +83,7 @@ func TestGetBytesFromSecretFile(t *testing.T) {
 			isErrorExpected:  false,
 		},
 		"A file environment variable with string content and a default path are set, but the file cannot be read": {
-			secretsPath: ".",
+			secretsPath: "./",
 			init: func() *os.File {
 				initStringSecretFileEnv(t, "unreadable_path", "unreadable")
 				return nil

@@ -3,6 +3,7 @@ package env
 import (
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/vnafikov/common/filesystem"
 )
@@ -11,7 +12,7 @@ import (
 var secretsPath = "/run/secrets/"
 
 /*
-getSecretFileEnvAndRead читает переменную окружения (содержит относительный путь к Docker secret) и содержимое файла.
+getSecretFileEnvAndRead читает переменную окружения (содержит относительный или полный путь к Docker secret) и содержимое файла.
 
 key - имя переменной окружения без суффикса "_FILE".
 */
@@ -24,12 +25,14 @@ func getSecretFileEnvAndRead(key string) ([]byte, error) {
 }
 
 /*
-getSecretFileEnv читает переменную окружения (содержит относительный путь к Docker secret).
+getSecretFileEnv читает переменную окружения (содержит относительный или полный путь к Docker secret).
 
 key - имя переменной окружения без суффикса "_FILE".
 */
 func getSecretFileEnv(key string) (path string) {
-	return os.Getenv(key + "_FILE")
+	path = os.Getenv(key + "_FILE")
+	path = strings.TrimPrefix(path, secretsPath)
+	return path
 }
 
 func readFile(rootPath, path string) ([]byte, error) {

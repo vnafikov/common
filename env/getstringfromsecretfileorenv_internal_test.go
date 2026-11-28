@@ -80,7 +80,7 @@ func TestGetStringFromSecretFileOrEnv(t *testing.T) {
 			isErrorExpected:   false,
 		},
 		"Only a file environment variable with empty content and a default value are set": {
-			secretsPath:       ".",
+			secretsPath:       "./",
 			init:              func() *os.File { return initStringSecretFileAndEnv(t, "") },
 			inputKey:          "StringSecretFileEnv-",
 			inputDefaultValue: "DefaultValue",
@@ -88,7 +88,7 @@ func TestGetStringFromSecretFileOrEnv(t *testing.T) {
 			isErrorExpected:   false,
 		},
 		"Only a file environment variable with bool content and an empty default value are set": {
-			secretsPath:       ".",
+			secretsPath:       "./",
 			init:              func() *os.File { return initStringSecretFileAndEnv(t, "false") },
 			inputKey:          "StringSecretFileEnv-false",
 			inputDefaultValue: "",
@@ -96,7 +96,7 @@ func TestGetStringFromSecretFileOrEnv(t *testing.T) {
 			isErrorExpected:   false,
 		},
 		"Only a file environment variable with string content and an empty default value are set": {
-			secretsPath:       ".",
+			secretsPath:       "./",
 			init:              func() *os.File { return initStringSecretFileAndEnv(t, "text") },
 			inputKey:          "StringSecretFileEnv-text",
 			inputDefaultValue: "",
@@ -104,7 +104,7 @@ func TestGetStringFromSecretFileOrEnv(t *testing.T) {
 			isErrorExpected:   false,
 		},
 		"Only a file environment variable with string content and a default value are set": {
-			secretsPath:       ".",
+			secretsPath:       "./",
 			init:              func() *os.File { return initStringSecretFileAndEnv(t, "content") },
 			inputKey:          "StringSecretFileEnv-content",
 			inputDefaultValue: "DefaultValue",
@@ -112,7 +112,7 @@ func TestGetStringFromSecretFileOrEnv(t *testing.T) {
 			isErrorExpected:   false,
 		},
 		"Only a file environment variable with string content and a default value are set, but the file cannot be read": {
-			secretsPath: ".",
+			secretsPath: "./",
 			init: func() *os.File {
 				initStringSecretFileEnv(t, "unreadable_path", "unreadable")
 				return nil
@@ -123,7 +123,7 @@ func TestGetStringFromSecretFileOrEnv(t *testing.T) {
 			isErrorExpected:   true,
 		},
 		"Environment variables and a default value are set, but the file cannot be read": {
-			secretsPath: ".",
+			secretsPath: "./",
 			init: func() *os.File {
 				initStringEnvs(t, "readable", "unreadable_path")
 				return nil
@@ -134,7 +134,7 @@ func TestGetStringFromSecretFileOrEnv(t *testing.T) {
 			isErrorExpected:   true,
 		},
 		"An empty environment variable, empty content, and a default value are set": {
-			secretsPath:       ".",
+			secretsPath:       "./",
 			init:              func() *os.File { return initStringSecretFileAndEnvs(t, "", "") },
 			inputKey:          "StringSecretFileAndEnvs-",
 			inputDefaultValue: "DefaultValue",
@@ -142,7 +142,7 @@ func TestGetStringFromSecretFileOrEnv(t *testing.T) {
 			isErrorExpected:   false,
 		},
 		"An environment variable, empty content, and a default value are set": {
-			secretsPath:       ".",
+			secretsPath:       "./",
 			init:              func() *os.File { return initStringSecretFileAndEnvs(t, "env_text", "") },
 			inputKey:          "StringSecretFileAndEnvs-env_text",
 			inputDefaultValue: "DefaultValue",
@@ -150,7 +150,7 @@ func TestGetStringFromSecretFileOrEnv(t *testing.T) {
 			isErrorExpected:   false,
 		},
 		"An environment variable, content, and a default value are set": {
-			secretsPath:       ".",
+			secretsPath:       "./",
 			init:              func() *os.File { return initStringSecretFileAndEnvs(t, "env_content", "file_content") },
 			inputKey:          "StringSecretFileAndEnvs-env_content",
 			inputDefaultValue: "DefaultValue",
