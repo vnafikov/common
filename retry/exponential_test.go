@@ -15,14 +15,14 @@ func TestExponential(t *testing.T) {
 	t.Parallel()
 
 	tests := map[string]struct {
-		inputContext        context.Context
+		inputCtx            context.Context
 		inputConfiguration  retry.ExponentialConfiguration
 		inputHandle         func() error
 		expectedError       error
 		expectedHandleCount int
 	}{
 		"No error": {
-			inputContext: context.Background(),
+			inputCtx: context.Background(),
 			inputConfiguration: retry.ExponentialConfiguration{
 				MinDelay:   time.Nanosecond,
 				MaxDelay:   time.Microsecond,
@@ -34,7 +34,7 @@ func TestExponential(t *testing.T) {
 			expectedHandleCount: 1,
 		},
 		"Handle returns error": {
-			inputContext: context.Background(),
+			inputCtx: context.Background(),
 			inputConfiguration: retry.ExponentialConfiguration{
 				MinDelay:   time.Nanosecond,
 				MaxDelay:   time.Microsecond,
@@ -46,7 +46,7 @@ func TestExponential(t *testing.T) {
 			expectedHandleCount: 4,
 		},
 		"Context canceled": {
-			inputContext: func() context.Context {
+			inputCtx: func() context.Context {
 				ctx, cancelCtx := context.WithCancel(context.Background())
 				cancelCtx()
 				return ctx
@@ -69,7 +69,7 @@ func TestExponential(t *testing.T) {
 			t.Log(name)
 
 			handleCount := 0
-			err := retry.Exponential(test.inputContext, test.inputConfiguration, func() error {
+			err := retry.Exponential(test.inputCtx, test.inputConfiguration, func() error {
 				handleCount++
 				return test.inputHandle()
 			})

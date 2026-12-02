@@ -13,14 +13,14 @@ func TestFixed(t *testing.T) {
 	t.Parallel()
 
 	tests := map[string]struct {
-		inputContext        context.Context
+		inputCtx            context.Context
 		inputConfiguration  retry.FixedConfiguration
 		inputHandle         func() error
 		expectedError       error
 		expectedHandleCount int
 	}{
 		"No error": {
-			inputContext: context.Background(),
+			inputCtx: context.Background(),
 			inputConfiguration: retry.FixedConfiguration{
 				Delay:      time.Nanosecond,
 				MaxJitter:  0,
@@ -31,7 +31,7 @@ func TestFixed(t *testing.T) {
 			expectedHandleCount: 1,
 		},
 		"Handle returns error": {
-			inputContext: context.Background(),
+			inputCtx: context.Background(),
 			inputConfiguration: retry.FixedConfiguration{
 				Delay:      time.Nanosecond,
 				MaxJitter:  0,
@@ -42,7 +42,7 @@ func TestFixed(t *testing.T) {
 			expectedHandleCount: 4,
 		},
 		"Context canceled": {
-			inputContext: func() context.Context {
+			inputCtx: func() context.Context {
 				ctx, cancelCtx := context.WithCancel(context.Background())
 				cancelCtx()
 				return ctx
@@ -64,7 +64,7 @@ func TestFixed(t *testing.T) {
 			t.Log(name)
 
 			handleCount := 0
-			err := retry.Fixed(test.inputContext, test.inputConfiguration, func() error {
+			err := retry.Fixed(test.inputCtx, test.inputConfiguration, func() error {
 				handleCount++
 				return test.inputHandle()
 			})
